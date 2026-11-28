@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>INARA | Contacto</title>
+    <link rel="icon" type="image/png" href="./assets/img/icono.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
-    <link rel="icon" type="image/png" href="./assets/img/icono.png">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -117,17 +117,27 @@
                         <p class="mb-4" style="font-size: 0.95rem;">Completa los datos del formulario y nos pondremos en contacto contigo a la brevedad.</p>
                         
                         <form id="formContacto">
-                            <div class="mb-4">
-                                <label class="form-label small fw-bold">NOMBRE COMPLETO</label>
-                                <input type="text" id="nombreInput" class="form-control rounded-3 py-2 bg-dynamic-alt border-0 text-secondary" placeholder="Ingresa tu nombre y apellido" aria-describedby="errorNombreCotizacion" required>
-                                <div id="errorNombreCotizacion" class="small mt-1" style="color:#ff4d5a;display:none;" role="alert">
-                                    El nombre solo debe contener letras (mínimo 3 caracteres) y sin números.
+                            <!-- NOMBRES Y APELLIDOS SEPARADOS -->
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-4 mb-md-0">
+                                    <label class="form-label small fw-bold">NOMBRE</label>
+                                    <input type="text" id="nombreInput" class="form-control rounded-3 py-2 bg-dynamic-alt border-0 text-secondary" placeholder="Tus nombres" required>
+                                    <div id="errorNombreCotizacion" class="small mt-1" style="color:#ff4d5a;display:none;" role="alert">
+                                        Solo letras (mínimo 2 caracteres).
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">APELLIDO</label>
+                                    <input type="text" id="apellidoInput" class="form-control rounded-3 py-2 bg-dynamic-alt border-0 text-secondary" placeholder="Tus apellidos" required>
+                                    <div id="errorApellidoCotizacion" class="small mt-1" style="color:#ff4d5a;display:none;" role="alert">
+                                        Solo letras (mínimo 2 caracteres).
+                                    </div>
                                 </div>
                             </div>
 
                             <div class="mb-4">
                                 <label class="form-label small fw-bold">CORREO ELECTRÓNICO</label>
-                                <input type="email" id="correoInput" class="form-control rounded-3 py-2 bg-dynamic-alt border-0 text-secondary" placeholder="cliente@gmail.com" aria-describedby="errorCorreoCotizacion" required>
+                                <input type="email" id="correoInput" class="form-control rounded-3 py-2 bg-dynamic-alt border-0 text-secondary" placeholder="cliente@gmail.com" required>
                                 <div id="errorCorreoCotizacion" class="small mt-1" style="color:#ff4d5a;display:none;" role="alert">
                                     Ingresa un correo válido de Gmail, Hotmail, Outlook, Yahoo, Live o Inara.
                                 </div>
@@ -136,9 +146,9 @@
                             <div class="row mb-4">
                                 <div class="col-md-6 mb-4 mb-md-0">
                                     <label class="form-label small fw-bold">TELÉFONO</label>
-                                    <input type="tel" id="telefonoInput" class="form-control rounded-3 py-2 bg-dynamic-alt border-0 text-secondary" placeholder="987654321" inputmode="numeric" maxlength="9" aria-describedby="errorTelefonoCotizacion" required>
+                                    <input type="tel" id="telefonoInput" class="form-control rounded-3 py-2 bg-dynamic-alt border-0 text-secondary" placeholder="987654321" inputmode="numeric" maxlength="9" required>
                                     <div id="errorTelefonoCotizacion" class="small mt-1" style="color:#ff4d5a;display:none;" role="alert">
-                                        El teléfono debe comenzar con 9 y tener exactamente 9 dígitos.
+                                        El teléfono debe comenzar con 9 y tener 9 dígitos.
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -160,7 +170,7 @@
                             <div class="row mb-4">
                                 <div class="col-md-6 mb-4 mb-md-0">
                                     <label class="form-label small fw-bold">FECHA TENTATIVA</label>
-                                    <input type="date" id="fechaInput" class="form-control rounded-3 py-2 bg-dynamic-alt border-0 text-secondary" aria-describedby="errorFechaCotizacion" required>
+                                    <input type="date" id="fechaInput" class="form-control rounded-3 py-2 bg-dynamic-alt border-0 text-secondary" required>
                                     <div id="errorFechaCotizacion" class="small mt-1" style="color:#ff4d5a;display:none;" role="alert">
                                         Selecciona una fecha válida a partir del día de hoy.
                                     </div>
@@ -224,29 +234,35 @@
     <script src="./js/main.js"></script>
     <script src="./js/supabase.js"></script>
 
-    <!-- SCRIPTS DE VALIDACIÓN EN TIEMPO REAL -->
     <script id="validaciones-contacto">
     document.addEventListener('DOMContentLoaded', () => {
         const formulario = document.getElementById('formContacto');
 
-        // 1. VALIDACIÓN NOMBRE COMPLETO
+        // 1. Nombres y Apellidos
         const inputNombre = document.getElementById('nombreInput');
         const errorNombre = document.getElementById('errorNombreCotizacion');
-        function validarNombre() {
-            const valor = inputNombre.value.trim();
-            const regexNombre = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]{3,60}$/;
-            const esValido = regexNombre.test(valor);
-            const mostrarError = valor.length > 0 && !esValido;
+        const inputApellido = document.getElementById('apellidoInput');
+        const errorApellido = document.getElementById('errorApellidoCotizacion');
+        const regexTexto = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]{2,40}$/;
 
-            errorNombre.style.display = mostrarError ? 'block' : 'none';
-            inputNombre.style.border = mostrarError ? '1px solid #ff4d5a' : '';
-            inputNombre.setAttribute('aria-invalid', mostrarError ? 'true' : 'false');
+        function validarNombre() {
+            const esValido = regexTexto.test(inputNombre.value.trim());
+            errorNombre.style.display = (inputNombre.value.length > 0 && !esValido) ? 'block' : 'none';
+            inputNombre.style.border = (inputNombre.value.length > 0 && !esValido) ? '1px solid #ff4d5a' : '';
             return esValido;
         }
-        inputNombre.addEventListener('input', validarNombre);
-        inputNombre.addEventListener('blur', validarNombre);
 
-        // 2. VALIDACIÓN CORREO
+        function validarApellido() {
+            const esValido = regexTexto.test(inputApellido.value.trim());
+            errorApellido.style.display = (inputApellido.value.length > 0 && !esValido) ? 'block' : 'none';
+            inputApellido.style.border = (inputApellido.value.length > 0 && !esValido) ? '1px solid #ff4d5a' : '';
+            return esValido;
+        }
+
+        inputNombre.addEventListener('input', validarNombre);
+        inputApellido.addEventListener('input', validarApellido);
+
+        // 2. Correo
         const inputCorreo = document.getElementById('correoInput');
         const errorCorreo = document.getElementById('errorCorreoCotizacion');
         const dominiosValidos = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'live.com', 'inara.com'];
@@ -255,70 +271,57 @@
             const formatoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
             const dominio = valor.split('@')[1];
             const esValido = formatoValido && dominiosValidos.includes(dominio);
-            const mostrarError = valor.length > 0 && !esValido;
-
-            errorCorreo.style.display = mostrarError ? 'block' : 'none';
-            inputCorreo.style.border = mostrarError ? '1px solid #ff4d5a' : '';
-            inputCorreo.setAttribute('aria-invalid', mostrarError ? 'true' : 'false');
+            errorCorreo.style.display = (valor.length > 0 && !esValido) ? 'block' : 'none';
+            inputCorreo.style.border = (valor.length > 0 && !esValido) ? '1px solid #ff4d5a' : '';
             return esValido;
         }
         inputCorreo.addEventListener('input', validarCorreo);
-        inputCorreo.addEventListener('blur', validarCorreo);
 
-        // 3. VALIDACIÓN TELÉFONO
+        // 3. Teléfono
         const inputTelefono = document.getElementById('telefonoInput');
         const errorTelefono = document.getElementById('errorTelefonoCotizacion');
         function validarTelefono() {
             const valor = inputTelefono.value.trim();
             const esValido = /^9[0-9]{8}$/.test(valor);
-            const mostrarError = valor.length > 0 && !esValido;
-
-            errorTelefono.style.display = mostrarError ? 'block' : 'none';
-            inputTelefono.style.border = mostrarError ? '1px solid #ff4d5a' : '';
-            inputTelefono.setAttribute('aria-invalid', mostrarError ? 'true' : 'false');
+            errorTelefono.style.display = (valor.length > 0 && !esValido) ? 'block' : 'none';
+            inputTelefono.style.border = (valor.length > 0 && !esValido) ? '1px solid #ff4d5a' : '';
             return esValido;
         }
         inputTelefono.addEventListener('input', validarTelefono);
-        inputTelefono.addEventListener('blur', validarTelefono);
 
-        // 4. VALIDACIÓN FECHA TENTATIVA (NO PASADA / AÑO VÁLIDO)
+        // 4. Fecha Tentativa
         const inputFecha = document.getElementById('fechaInput');
         const errorFecha = document.getElementById('errorFechaCotizacion');
         function validarFecha() {
             const valor = inputFecha.value.trim();
             if (!valor) return false;
-
             const partes = valor.split('-');
             const anio = parseInt(partes[0], 10);
             const fechaIngresada = new Date(valor + 'T00:00:00');
             const hoy = new Date();
             hoy.setHours(0, 0, 0, 0);
 
-            // Debe ser fecha existente, año coherente (mínimo el año actual) y no anterior a hoy
             const esValido = !isNaN(fechaIngresada.getTime()) && anio >= hoy.getFullYear() && fechaIngresada >= hoy;
-            const mostrarError = valor.length > 0 && !esValido;
-
-            errorFecha.style.display = mostrarError ? 'block' : 'none';
-            inputFecha.style.border = mostrarError ? '1px solid #ff4d5a' : '';
-            inputFecha.setAttribute('aria-invalid', mostrarError ? 'true' : 'false');
+            errorFecha.style.display = (valor.length > 0 && !esValido) ? 'block' : 'none';
+            inputFecha.style.border = (valor.length > 0 && !esValido) ? '1px solid #ff4d5a' : '';
             return esValido;
         }
         inputFecha.addEventListener('input', validarFecha);
         inputFecha.addEventListener('change', validarFecha);
-        inputFecha.addEventListener('blur', validarFecha);
 
-        // BLOQUEO EN SUBMIT SI ALGUNO ES INVÁLIDO
         formulario.addEventListener('submit', (evento) => {
             const vNombre = validarNombre();
+            const vApellido = validarApellido();
             const vCorreo = validarCorreo();
             const vTel = validarTelefono();
             const vFecha = validarFecha();
 
-            if (!vNombre || !vCorreo || !vTel || !vFecha) {
+            if (!vNombre || !vApellido || !vCorreo || !vTel || !vFecha) {
                 evento.preventDefault();
                 evento.stopImmediatePropagation();
 
                 if (!vNombre) { errorNombre.style.display = 'block'; inputNombre.focus(); }
+                else if (!vApellido) { errorApellido.style.display = 'block'; inputApellido.focus(); }
                 else if (!vCorreo) { errorCorreo.style.display = 'block'; inputCorreo.focus(); }
                 else if (!vTel) { errorTelefono.style.display = 'block'; inputTelefono.focus(); }
                 else if (!vFecha) { errorFecha.style.display = 'block'; inputFecha.focus(); }

@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>INARA | Panel Administrativo</title>
+    <link rel="icon" type="image/png" href="./assets/img/icono.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="icon" type="image/png" href="./assets/img/icono.png">
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
 
     <div class="dashboard-wrapper">
-        <!-- SIDEBAR ELEGANTE -->
+        <!-- SIDEBAR -->
         <div class="dashboard-sidebar">
             <div class="text-center mb-5 mt-2">
                 <a href="index.html">
@@ -103,7 +103,6 @@
                             <span class="small fw-bold text-uppercase" style="color: #2ecc71;"><i class="fa-solid fa-circle me-1" style="font-size: 8px;"></i> Concretadas</span>
                             <div class="kpi-value" id="kpiConcreto">0</div>
                         </div>
-                        <!-- NUEVA TARJETA KPI: NO CONCRETADAS -->
                         <div class="kpi-card border-bottom border-danger border-3">
                             <span class="small fw-bold text-uppercase" style="color: #e74c3c;"><i class="fa-solid fa-circle me-1" style="font-size: 8px;"></i> Canceladas</span>
                             <div class="kpi-value" id="kpiNoConcreto">0</div>
@@ -188,7 +187,7 @@
                     </div>
                 </div>
         
-                <!-- MÓDULO USUARIOS -->
+                <!-- MÓDULO USUARIOS (CON NOMBRE Y APELLIDO SEPARADOS) -->
                 <div class="tab-pane fade" id="v-pills-usuarios" role="tabpanel">
                     <div class="mb-4">
                         <h4 class="fw-bold m-0">Gestión de Personal y Clientes</h4>
@@ -200,8 +199,9 @@
                             <table class="table table-borderless table-hover mb-0 align-middle text-secondary">
                                 <thead class="bg-dynamic-alt text-uppercase small fw-bold">
                                     <tr>
-                                        <th class="p-4">DNI</th>
-                                        <th class="p-4">Administrador</th>
+                                        <th class="p-4">DNI / C.E.</th>
+                                        <th class="p-4">Nombre</th>
+                                        <th class="p-4">Apellido</th>
                                         <th class="p-4">Contacto</th>
                                         <th class="p-4 text-end">Acciones</th>
                                     </tr>
@@ -217,8 +217,9 @@
                             <table class="table table-borderless table-hover mb-0 align-middle text-secondary">
                                 <thead class="bg-dynamic-alt text-uppercase small fw-bold">
                                     <tr>
-                                        <th class="p-4">DNI</th>
-                                        <th class="p-4">Cliente</th>
+                                        <th class="p-4">DNI / C.E.</th>
+                                        <th class="p-4">Nombre</th>
+                                        <th class="p-4">Apellido</th>
                                         <th class="p-4">Contacto</th>
                                         <th class="p-4 text-end">Acciones</th>
                                     </tr>
@@ -233,10 +234,8 @@
         </div>
 
         <!-- ==========================================
-             MODALES DEL SISTEMA 
+             MODALES
         =========================================== -->
-        
-        <!-- Modal Notas Reserva -->
         <div class="modal fade" id="modalNotaReserva" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content card-dynamic border-0" style="border-radius: 20px;">
@@ -267,7 +266,6 @@
             </div>
         </div>
 
-        <!-- Modal Servicio -->
         <div class="modal fade" id="modalServicio" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content card-dynamic border-0">
@@ -305,7 +303,6 @@
             </div>
         </div>
 
-        <!-- Modal Extras -->
         <div class="modal fade" id="modalExtra" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content card-dynamic border-0" style="border-radius: 20px;">
@@ -335,7 +332,6 @@
             </div>
         </div>
 
-        <!-- Modal Proveedor -->
         <div class="modal fade" id="modalProveedor" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content card-dynamic border-0" style="border-radius: 20px;">
@@ -371,7 +367,6 @@
             </div>
         </div>
 
-        <!-- Modal Roles -->
         <div class="modal fade" id="modalEditarRol" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-sm">
                 <div class="modal-content card-dynamic border-0" style="border-radius: 20px;">
