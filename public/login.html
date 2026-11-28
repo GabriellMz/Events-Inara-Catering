@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>INARA | Iniciar Sesión</title>
+    <link rel="icon" type="image/png" href="./assets/img/icono.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="icon" type="image/png" href="./assets/img/icono.png">
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
@@ -33,7 +33,7 @@
                         <div class="role-btn" data-role="admin">Administrador</div>
                     </div>
 
-                    <!-- FORMULARIO LOGIN (AHORA CON VALIDACIÓN) -->
+                    <!-- FORMULARIO LOGIN -->
                     <form id="loginForm">
                         <div class="mb-4">
                             <label class="form-label small fw-bold text-secondary text-uppercase mb-3">Email / Usuario</label>
@@ -58,7 +58,6 @@
                             <a href="#" data-bs-toggle="modal" data-bs-target="#modalRecuperar" class="text-accent text-decoration-none small fw-medium">¿Olvidaste tu contraseña?</a>
                         </div>
 
-                        <!-- Botón inicia desactivado por seguridad visual -->
                         <button type="submit" id="btnLoginSubmit" class="btn-cream mb-4" style="opacity: 0.5; cursor: not-allowed;" disabled>INICIAR SESIÓN</button>
 
                         <div class="text-center small" id="registerLinkContainer">
@@ -67,53 +66,96 @@
                         </div>
                     </form>
 
-                    <!-- FORMULARIO REGISTRO VALIDADO -->
+                    <!-- FORMULARIO REGISTRO -->
                     <form id="registerForm" class="d-none">
-                        <div class="mb-4">
-                            <label class="form-label small fw-bold text-secondary text-uppercase mb-3">DNI</label>
+                        
+                        <!-- SELECTOR TIPO DE DOCUMENTO -->
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-secondary text-uppercase mb-2">Tipo de Documento</label>
+                            <div class="login-input-group mb-1">
+                                <i class="fa-solid fa-address-card icon-left"></i>
+                                <select id="regTipoDoc" class="form-select login-input" style="padding-left: 50px; cursor: pointer;">
+                                    <option value="DNI" selected>DNI (Documento Nacional de Identidad)</option>
+                                    <option value="CE">Carnet de Extranjería (C.E.)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-secondary text-uppercase mb-2" id="labelDoc">Número de DNI</label>
                             <div class="login-input-group mb-1">
                                 <i class="fa-regular fa-id-card icon-left"></i>
-                                <!-- Type text para que deje escribir letras y podamos capturar el error -->
-                                <input type="text" id="regDni" class="form-control login-input" placeholder="8 dígitos" maxlength="8" required>
+                                <input type="text" id="regDni" class="form-control login-input" placeholder="8 dígitos numéricos" maxlength="8" required>
                             </div>
-                            <div class="error-message" id="errorDni"><i class="fa-solid fa-circle-exclamation me-1"></i> El DNI debe contener 8 números y sin letras.</div>
+                            <div class="error-message" id="errorDni"><i class="fa-solid fa-circle-exclamation me-1"></i> El DNI debe contener 8 números.</div>
                         </div>
 
-                        <div class="mb-4">
-                            <label class="form-label small fw-bold text-secondary text-uppercase mb-3">Nombre Completo</label>
-                            <div class="login-input-group mb-1">
-                                <i class="fa-regular fa-user icon-left"></i>
-                                <input type="text" id="regNombre" class="form-control login-input" placeholder="Tu nombre" required>
+                        <!-- NOMBRES Y APELLIDOS SEPARADOS -->
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <label class="form-label small fw-bold text-secondary text-uppercase mb-2">Nombre</label>
+                                <div class="login-input-group mb-1">
+                                    <i class="fa-regular fa-user icon-left"></i>
+                                    <input type="text" id="regNombre" class="form-control login-input" placeholder="Tus nombres" required>
+                                </div>
+                                <div class="error-message" id="errorNombre"><i class="fa-solid fa-circle-exclamation me-1"></i> Solo letras (mínimo 2).</div>
                             </div>
-                            <div class="error-message" id="errorNombre"><i class="fa-solid fa-circle-exclamation me-1"></i> Ingresa un nombre válido.</div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-secondary text-uppercase mb-2">Apellido</label>
+                                <div class="login-input-group mb-1">
+                                    <i class="fa-regular fa-user icon-left"></i>
+                                    <input type="text" id="regApellido" class="form-control login-input" placeholder="Tus apellidos" required>
+                                </div>
+                                <div class="error-message" id="errorApellido"><i class="fa-solid fa-circle-exclamation me-1"></i> Solo letras (mínimo 2).</div>
+                            </div>
                         </div>
 
-                        <div class="mb-4">
-                            <label class="form-label small fw-bold text-secondary text-uppercase mb-3">Correo Electrónico</label>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-secondary text-uppercase mb-2">Correo Electrónico</label>
                             <div class="login-input-group mb-1">
                                 <i class="fa-regular fa-envelope icon-left"></i>
                                 <input type="email" id="regEmail" class="form-control login-input" placeholder="usuario@inara.com" required>
                             </div>
-                            <div class="error-message" id="errorEmail"><i class="fa-solid fa-circle-exclamation me-1"></i> Dominio no admitido. Usa:, gmail.com, hotmail.com...</div>
+                            <div class="error-message" id="errorEmail"><i class="fa-solid fa-circle-exclamation me-1"></i> Dominio no admitido. Usa: gmail.com, hotmail.com, inara.com...</div>
                         </div>
 
-                        <div class="mb-4">
-                            <label class="form-label small fw-bold text-secondary text-uppercase mb-3">Teléfono</label>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-secondary text-uppercase mb-2">Teléfono</label>
                             <div class="login-input-group mb-1">
                                 <i class="fa-solid fa-phone icon-left"></i>
-                                <input type="text" id="regTelefono" class="form-control login-input" placeholder="9 números (Ej. 987654321)" maxlength="9" required>
+                                <input type="text" id="regTelefono" class="form-control login-input" placeholder="9 dígitos (inicia con 9)" maxlength="9" required>
                             </div>
-                            <div class="error-message" id="errorTelefono"><i class="fa-solid fa-circle-exclamation me-1"></i> El teléfono debe comenzar con 9 y tener exactamente 9 dígitos.</div>
+                            <div class="error-message" id="errorTelefono"><i class="fa-solid fa-circle-exclamation me-1"></i> Debe iniciar con 9 y tener 9 dígitos.</div>
                         </div>
 
+                        <!-- CONTRASEÑA CON RECOMENDACIONES -->
                         <div class="mb-4">
-                            <label class="form-label small fw-bold text-secondary text-uppercase mb-3">Contraseña</label>
-                            <div class="login-input-group mb-1">
+                            <label class="form-label small fw-bold text-secondary text-uppercase mb-2">Contraseña</label>
+                            <div class="login-input-group mb-2">
                                 <i class="fa-solid fa-lock icon-left"></i>
                                 <input type="password" id="registerPassword" class="form-control login-input" placeholder="Mínimo 6 caracteres" minlength="6" required>
                                 <i class="fa-solid fa-eye icon-right toggle-password" data-target="registerPassword"></i>
                             </div>
-                            <div class="error-message" id="errorPass"><i class="fa-solid fa-circle-exclamation me-1"></i> La contraseña debe tener al menos 6 caracteres.</div>
+                            <div class="error-message mb-2" id="errorPass"><i class="fa-solid fa-circle-exclamation me-1"></i> La contraseña debe tener al menos 6 caracteres.</div>
+
+                            <div class="password-strength-container mb-3" id="passwordStrengthContainer" style="display: none;">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="small text-secondary" style="font-size: 0.75rem;">Seguridad: <strong id="strengthLabel" class="text-secondary">Baja</strong></span>
+                                </div>
+                                <div class="progress" style="height: 6px; background-color: var(--border-color); border-radius: 10px;">
+                                    <div id="strengthBar" class="progress-bar" role="progressbar" style="width: 0%; border-radius: 10px; transition: width 0.3s ease, background-color 0.3s ease;"></div>
+                                </div>
+                            </div>
+
+                            <div class="password-recommendations small p-3 rounded-3 bg-dynamic-alt border" style="font-size: 0.78rem;">
+                                <div class="fw-bold mb-2 text-secondary"><i class="fa-solid fa-shield-halved text-accent me-1"></i> Recomendaciones de seguridad (opcionales):</div>
+                                <div class="d-flex flex-column gap-1">
+                                    <span id="reqMin" class="req-item text-secondary"><i class="fa-regular fa-circle me-1"></i> Al menos una minúscula (a-z)</span>
+                                    <span id="reqMay" class="req-item text-secondary"><i class="fa-regular fa-circle me-1"></i> Al menos una mayúscula (A-Z)</span>
+                                    <span id="reqNum" class="req-item text-secondary"><i class="fa-regular fa-circle me-1"></i> Al menos un número (0-9)</span>
+                                    <span id="reqEsp" class="req-item text-secondary"><i class="fa-regular fa-circle me-1"></i> Un carácter especial (!@#$%^&*...)</span>
+                                </div>
+                            </div>
                         </div>
 
                         <button type="submit" id="btnCrearCuenta" class="btn-cream mb-4" style="opacity: 0.5; cursor: not-allowed;" disabled>CREAR CUENTA</button>
@@ -129,7 +171,7 @@
         </div>
     </div>
 
-    <!-- MODAL DE RECUPERACIÓN DE CONTRASEÑA -->
+    <!-- MODAL RECUPERAR -->
     <div class="modal fade" id="modalRecuperar" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content card-dynamic border-0" style="border-radius: 20px;">
@@ -138,15 +180,12 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4">
-                    <p class="text-secondary mb-4 small">Ingresa el correo electrónico asociado a tu cuenta. Te enviaremos un enlace seguro para restablecer tu contraseña.</p>
+                    <p class="text-secondary mb-4 small">Ingresa el correo electrónico asociado a tu cuenta para restablecer tu contraseña.</p>
                     <form id="formRecuperarPass">
                         <div class="mb-4">
                             <div class="login-input-group">
                                 <i class="fa-regular fa-envelope icon-left"></i>
-                                <input type="email" id="emailRecuperacion" class="form-control login-input" placeholder="tu_correo@gmail.com" aria-describedby="errorEmailRecuperacion" required>
-<div id="errorEmailRecuperacion" class="small mt-2" style="color:#ff4d5a;display:none;" role="alert">
-    Ingresa un correo válido de Gmail, Hotmail, Outlook, Yahoo, Live o Inara.
-</div>
+                                <input type="email" id="emailRecuperacion" class="form-control login-input" placeholder="tu_correo@gmail.com" required>
                             </div>
                         </div>
                         <button type="submit" class="btn-main w-100 py-3">ENVIAR ENLACE</button>
@@ -158,41 +197,135 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     
-    <!-- SCRIPT DE VALIDACIONES ESTRICTAS EN TIEMPO REAL -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            
-            // Dominios de correo permitidos (Lista blanca)
             const dominiosValidos = ['inara.com', 'gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'live.com'];
 
-            // ==========================================
-            // VALIDACIÓN DEL FORMULARIO DE REGISTRO
-            // ==========================================
+            const selectTipoDoc = document.getElementById('regTipoDoc');
+            const labelDoc = document.getElementById('labelDoc');
             const inputDni = document.getElementById('regDni');
+            const errorDni = document.getElementById('errorDni');
+
+            function actualizarTipoDocumento() {
+                const tipo = selectTipoDoc.value;
+                if (tipo === 'DNI') {
+                    labelDoc.innerText = 'Número de DNI';
+                    inputDni.placeholder = '8 dígitos numéricos';
+                    inputDni.maxLength = 8;
+                    errorDni.innerHTML = '<i class="fa-solid fa-circle-exclamation me-1"></i> El DNI debe contener exactamente 8 números.';
+                } else {
+                    labelDoc.innerText = 'Carnet de Extranjería (C.E.)';
+                    inputDni.placeholder = '9 a 12 caracteres';
+                    inputDni.maxLength = 12;
+                    errorDni.innerHTML = '<i class="fa-solid fa-circle-exclamation me-1"></i> El C.E. debe tener entre 9 y 12 caracteres alfanuméricos.';
+                }
+                validadorRegistro();
+            }
+            selectTipoDoc.addEventListener('change', actualizarTipoDocumento);
+
             const inputNombre = document.getElementById('regNombre');
+            const inputApellido = document.getElementById('regApellido');
             const inputEmail = document.getElementById('regEmail');
             const inputTelefono = document.getElementById('regTelefono');
             const inputPass = document.getElementById('registerPassword');
             const btnCrear = document.getElementById('btnCrearCuenta');
 
+            const strengthContainer = document.getElementById('passwordStrengthContainer');
+            const strengthLabel = document.getElementById('strengthLabel');
+            const strengthBar = document.getElementById('strengthBar');
+            const reqMin = document.getElementById('reqMin');
+            const reqMay = document.getElementById('reqMay');
+            const reqNum = document.getElementById('reqNum');
+            const reqEsp = document.getElementById('reqEsp');
+
+            function actualizarIndicadorPassword(valor) {
+                if (valor.length === 0) {
+                    strengthContainer.style.display = 'none';
+                    [reqMin, reqMay, reqNum, reqEsp].forEach(el => {
+                        el.classList.remove('cumplido');
+                        el.querySelector('i').className = 'fa-regular fa-circle me-1';
+                    });
+                    return;
+                }
+
+                strengthContainer.style.display = 'block';
+
+                const tieneMin = /[a-z]/.test(valor);
+                const tieneMay = /[A-Z]/.test(valor);
+                const tieneNum = /[0-9]/.test(valor);
+                const tieneEsp = /[!@#$%^&*(),.?":{}|<>_\-]/.test(valor);
+
+                function toggleCheck(el, cumple) {
+                    if (cumple) {
+                        el.classList.add('cumplido');
+                        el.querySelector('i').className = 'fa-solid fa-circle-check me-1';
+                    } else {
+                        el.classList.remove('cumplido');
+                        el.querySelector('i').className = 'fa-regular fa-circle me-1';
+                    }
+                }
+
+                toggleCheck(reqMin, tieneMin);
+                toggleCheck(reqMay, tieneMay);
+                toggleCheck(reqNum, tieneNum);
+                toggleCheck(reqEsp, tieneEsp);
+
+                let score = 0;
+                if (valor.length >= 6) score += 20;
+                if (valor.length >= 8) score += 20;
+                if (tieneMin) score += 15;
+                if (tieneMay) score += 15;
+                if (tieneNum) score += 15;
+                if (tieneEsp) score += 15;
+
+                strengthBar.style.width = score + '%';
+
+                if (score < 40) {
+                    strengthBar.style.backgroundColor = '#e74c3c';
+                    strengthLabel.innerText = 'Baja';
+                    strengthLabel.style.color = '#e74c3c';
+                } else if (score < 75) {
+                    strengthBar.style.backgroundColor = '#f39c12';
+                    strengthLabel.innerText = 'Media';
+                    strengthLabel.style.color = '#f39c12';
+                } else {
+                    strengthBar.style.backgroundColor = '#2ecc71';
+                    strengthLabel.innerText = 'Fuerte';
+                    strengthLabel.style.color = '#2ecc71';
+                }
+            }
+
             function validadorRegistro() {
                 let formValido = true;
+                const tipo = selectTipoDoc.value;
 
-                // 1. Validar DNI (Exactamente 8 dígitos, solo números)
-                const regexDni = /^[0-9]{8}$/;
-                if (inputDni.value.length > 0 && !regexDni.test(inputDni.value)) {
-                    inputDni.classList.add('input-error');
-                    document.getElementById('errorDni').style.display = 'block';
-                    formValido = false;
+                // 1. DNI / C.E.
+                if (tipo === 'DNI') {
+                    const regexDni = /^[0-9]{8}$/;
+                    if (inputDni.value.length > 0 && !regexDni.test(inputDni.value)) {
+                        inputDni.classList.add('input-error');
+                        errorDni.style.display = 'block';
+                        formValido = false;
+                    } else {
+                        inputDni.classList.remove('input-error');
+                        errorDni.style.display = 'none';
+                    }
                 } else {
-                    inputDni.classList.remove('input-error');
-                    document.getElementById('errorDni').style.display = 'none';
+                    const regexCe = /^[a-zA-Z0-9]{9,12}$/;
+                    if (inputDni.value.length > 0 && !regexCe.test(inputDni.value)) {
+                        inputDni.classList.add('input-error');
+                        errorDni.style.display = 'block';
+                        formValido = false;
+                    } else {
+                        inputDni.classList.remove('input-error');
+                        errorDni.style.display = 'none';
+                    }
                 }
                 if (inputDni.value === '') formValido = false;
 
-                // 2. Validar Nombre (Solo letras y espacios)
-                const regexNombre = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
-                if (inputNombre.value.length > 0 && (!regexNombre.test(inputNombre.value) || inputNombre.value.trim().length < 3)) {
+                // 2. Nombre
+                const regexTexto = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]{2,40}$/;
+                if (inputNombre.value.length > 0 && !regexTexto.test(inputNombre.value.trim())) {
                     inputNombre.classList.add('input-error');
                     document.getElementById('errorNombre').style.display = 'block';
                     formValido = false;
@@ -202,7 +335,18 @@
                 }
                 if (inputNombre.value === '') formValido = false;
 
-                // 3. Validar Correo Electrónico (Dominios Permitidos)
+                // 3. Apellido
+                if (inputApellido.value.length > 0 && !regexTexto.test(inputApellido.value.trim())) {
+                    inputApellido.classList.add('input-error');
+                    document.getElementById('errorApellido').style.display = 'block';
+                    formValido = false;
+                } else {
+                    inputApellido.classList.remove('input-error');
+                    document.getElementById('errorApellido').style.display = 'none';
+                }
+                if (inputApellido.value === '') formValido = false;
+
+                // 4. Correo
                 let esDominioValido = false;
                 const emailParts = inputEmail.value.split('@');
                 if (emailParts.length === 2) {
@@ -218,7 +362,7 @@
                 }
                 if (inputEmail.value === '') formValido = false;
 
-                // 4. Validar Teléfono (Exactamente 9 dígitos, solo números)
+                // 5. Teléfono
                 const regexTelefono = /^9[0-9]{8}$/;
                 if (inputTelefono.value.length > 0 && !regexTelefono.test(inputTelefono.value)) {
                     inputTelefono.classList.add('input-error');
@@ -230,7 +374,8 @@
                 }
                 if (inputTelefono.value === '') formValido = false;
 
-                // 5. Validar Contraseña (Mínimo 6 caracteres)
+                // 6. Contraseña
+                actualizarIndicadorPassword(inputPass.value);
                 if (inputPass.value.length > 0 && inputPass.value.length < 6) {
                     inputPass.classList.add('input-error');
                     document.getElementById('errorPass').style.display = 'block';
@@ -241,7 +386,6 @@
                 }
                 if (inputPass.value === '') formValido = false;
 
-                // Habilitar o deshabilitar botón de Registro
                 if (formValido) {
                     btnCrear.disabled = false;
                     btnCrear.style.opacity = '1';
@@ -253,22 +397,17 @@
                 }
             }
 
-            // Escuchar cambios en todos los inputs de registro
-            [inputDni, inputNombre, inputEmail, inputTelefono, inputPass].forEach(input => {
+            [inputDni, inputNombre, inputApellido, inputEmail, inputTelefono, inputPass].forEach(input => {
                 input.addEventListener('input', validadorRegistro);
             });
 
-            // ==========================================
-            // VALIDACIÓN DEL FORMULARIO DE LOGIN
-            // ==========================================
+            // Login
             const loginEmail = document.getElementById('loginEmail');
             const loginPass = document.getElementById('loginPassword');
             const btnLogin = document.getElementById('btnLoginSubmit');
 
             function validadorLogin() {
                 let formLoginValido = true;
-
-                // 1. Validar Correo en Login (Dominios Permitidos)
                 let esDominioValidoLogin = false;
                 const emailPartsLogin = loginEmail.value.split('@');
                 if (emailPartsLogin.length === 2) {
@@ -284,7 +423,6 @@
                 }
                 if (loginEmail.value === '') formLoginValido = false;
 
-                // 2. Validar Contraseña en Login
                 if (loginPass.value.length > 0 && loginPass.value.length < 6) {
                     loginPass.classList.add('input-error');
                     document.getElementById('errorLoginPass').style.display = 'block';
@@ -295,7 +433,6 @@
                 }
                 if (loginPass.value === '') formLoginValido = false;
 
-                // Habilitar o deshabilitar botón de Login
                 if (formLoginValido) {
                     btnLogin.disabled = false;
                     btnLogin.style.opacity = '1';
@@ -307,7 +444,6 @@
                 }
             }
 
-            // Escuchar cambios en inputs de login
             [loginEmail, loginPass].forEach(input => {
                 input.addEventListener('input', validadorLogin);
             });
@@ -317,55 +453,5 @@
     <script src="./js/main.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./js/supabase.js"></script>
-<script id="validacion-correo-recuperacion">
-document.addEventListener('DOMContentLoaded', () => {
-    const correo = document.getElementById('emailRecuperacion');
-    const error = document.getElementById('errorEmailRecuperacion');
-    const formulario = document.getElementById('formRecuperarPass');
-
-    if (!correo || !error || !formulario) return;
-
-    const dominiosValidos = [
-        'gmail.com',
-        'hotmail.com',
-        'outlook.com',
-        'yahoo.com',
-        'live.com',
-        'inara.com'
-    ];
-
-    function validarCorreo(mostrarVacio = false) {
-        const valor = correo.value.trim().toLowerCase();
-        const formatoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
-        const dominio = valor.split('@')[1];
-
-        const valido = formatoValido && dominiosValidos.includes(dominio);
-        const mostrarError = !valido && (valor.length > 0 || mostrarVacio);
-
-        error.style.display = mostrarError ? 'block' : 'none';
-
-        correo.style.border = mostrarError
-            ? '1px solid #ff4d5a'
-            : '';
-
-        correo.setAttribute('aria-invalid', mostrarError ? 'true' : 'false');
-
-        correo.setCustomValidity(valido ? '' : 'Correo no admitido');
-
-        return valido;
-    }
-
-    correo.addEventListener('input', () => validarCorreo());
-    correo.addEventListener('blur', () => validarCorreo());
-
-    formulario.addEventListener('submit', (evento) => {
-        if (!validarCorreo(true)) {
-            evento.preventDefault();
-            evento.stopImmediatePropagation();
-            correo.focus();
-        }
-    }, true);
-});
-</script>
 </body>
 </html>

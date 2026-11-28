@@ -538,7 +538,7 @@ footer {
        transform: none !important;
    }
    
-   /* Fondos 100% sólidos para eliminar la transparencia */
+   /* Fondos 100% sólidos para eliminar cualquier transparencia */
    [data-theme="light"] .modal-inara-feedback,
    [data-theme="light"] #modalFeedback .modal-content,
    [data-theme="light"] #modalConfirmacion .modal-content {
@@ -584,4 +584,24 @@ footer {
    
    .modal-inara-feedback h5 {
        letter-spacing: 0.5px;
+   }
+   
+   /* ==========================================================================
+      MEDIDOR DE SEGURIDAD DE CONTRASEÑA Y RECOMENDACIONES
+      ========================================================================== */
+   .password-recommendations {
+       transition: background-color 0.4s ease, border-color 0.4s ease;
+   }
+   
+   .req-item {
+       transition: color 0.25s ease;
+   }
+   
+   .req-item.cumplido {
+       color: #2ecc71 !important;
+       font-weight: 600;
+   }
+   
+   .req-item.cumplido i {
+       color: #2ecc71 !important;
    }

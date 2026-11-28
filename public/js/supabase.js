@@ -3,7 +3,7 @@ const supabaseKey = 'sb_publishable_S9LKSwIG3iOTXxHQc9J4rg_7Ok8-zcv';
 const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
 // ==========================================================================
-// SISTEMA DE MODALES ELEGANTES INARA (UX & FEEDBACK NAYHA)
+// SISTEMA DE MODALES ELEGANTES INARA (TAREA DE NAYHA - UX & FEEDBACK)
 // ==========================================================================
 
 function asegurarModalesEnDOM() {
@@ -205,10 +205,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (currentPage === 'dashboard.html') return window.location.href = 'login.html';
     }
 
+    // Nombre para el menú de navegación
     const authContainers = document.querySelectorAll('.auth-container');
     authContainers.forEach(container => {
         if (session && profile) {
-            const primerNombre = profile.nombre_completo ? profile.nombre_completo.split(' ')[0] : 'Usuario';
+            const primerNombre = profile.nombre || (profile.nombre_completo ? profile.nombre_completo.split(' ')[0] : 'Usuario');
             const btnDashboard = userRole === 'admin' 
                 ? `<a href="dashboard.html" class="nav-icon-btn ms-1" title="Ir al Dashboard" style="color: var(--accent); text-decoration: none;"><i class="fa-solid fa-chart-line"></i></a>` 
                 : '';
@@ -257,7 +258,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // ==========================================
-    // 3. INICIO DE SESIÓN CON MODALES
+    // 3. INICIO DE SESIÓN CON VALIDACIÓN DE ROL
     // ==========================================
     const loginForm = document.getElementById('loginForm');
     if (loginForm) {
@@ -305,7 +306,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // ==========================================
-    // 4. REGISTRO DE CLIENTES CON MODALES
+    // 4. REGISTRO (GUARDA NOMBRE Y APELLIDO)
     // ==========================================
     const registerForm = document.getElementById('registerForm');
     if (registerForm) {
@@ -317,15 +318,27 @@ document.addEventListener('DOMContentLoaded', async () => {
             btnCrear.disabled = true;
 
             try {
-                const dni = document.getElementById('regDni').value.trim();
+                const tipoDoc = document.getElementById('regTipoDoc') ? document.getElementById('regTipoDoc').value : 'DNI';
+                const docNumero = document.getElementById('regDni').value.trim();
                 const nombre = document.getElementById('regNombre').value.trim();
+                const apellido = document.getElementById('regApellido').value.trim();
                 const email = document.getElementById('regEmail').value.trim().toLowerCase();
                 const telefono = document.getElementById('regTelefono').value.trim();
                 const password = document.getElementById('registerPassword').value;
 
-                // Validación de seguridad para teléfono (inicia con 9 y tiene 9 dígitos)
+                if (tipoDoc === 'DNI' && !/^[0-9]{8}$/.test(docNumero)) {
+                    return mostrarFeedback('advertencia', 'DNI Inválido', 'El DNI debe contener exactamente 8 números.');
+                }
+                if (tipoDoc === 'CE' && !/^[a-zA-Z0-9]{9,12}$/.test(docNumero)) {
+                    return mostrarFeedback('advertencia', 'C.E. Inválido', 'El Carnet de Extranjería debe tener entre 9 y 12 caracteres alfanuméricos.');
+                }
+
                 if (!/^9[0-9]{8}$/.test(telefono)) {
-                    return mostrarFeedback('advertencia', 'Teléfono Inválido', 'El número de teléfono debe comenzar con 9 y contener 9 dígitos numéricos.');
+                    return mostrarFeedback('advertencia', 'Teléfono Inválido', 'El número de teléfono debe comenzar con 9 y contener 9 dígitos.');
+                }
+
+                if (password.length < 6) {
+                    return mostrarFeedback('advertencia', 'Contraseña Débil', 'La contraseña debe tener un mínimo de 6 caracteres.');
                 }
 
                 const { data: authData, error: authError } = await supabaseClient.auth.signUp({ email, password });
@@ -337,13 +350,21 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
 
                 if (authData.user) {
+                    // Guarda nombre y apellido por separado (y nombre_completo como respaldo)
                     const { error: insertError } = await supabaseClient.from('clientes').insert([
-                        { dni: dni, nombre_completo: nombre, correo: email, telefono: telefono }
+                        { 
+                            dni: docNumero, 
+                            nombre: nombre, 
+                            apellido: apellido, 
+                            nombre_completo: `${nombre} ${apellido}`,
+                            correo: email, 
+                            telefono: telefono 
+                        }
                     ]);
 
                     if (insertError) {
                         if (insertError.message.includes('duplicate key') || insertError.code === '23505') {
-                            mostrarFeedback('error', 'Datos Duplicados', 'El DNI o Correo ingresado ya existe en nuestra base de datos.');
+                            mostrarFeedback('error', 'Datos Duplicados', 'El documento o correo ingresado ya existe en nuestra base de datos.');
                         } else {
                             mostrarFeedback('error', 'Error en Perfil', insertError.message);
                         }
@@ -364,13 +385,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // ==========================================
-    // 5. CONTACTO & RESERVAS CON VALIDACIÓN DE FECHA
+    // 5. CONTACTO & RESERVAS (NOMBRE Y APELLIDO)
     // ==========================================
     const formContacto = document.getElementById('formContacto');
     if (formContacto) {
         formContacto.addEventListener('submit', async (e) => {
             e.preventDefault();
             const nombre = document.getElementById('nombreInput') ? document.getElementById('nombreInput').value.trim() : 'Cliente';
+            const apellido = document.getElementById('apellidoInput') ? document.getElementById('apellidoInput').value.trim() : '';
+            const nombreCompleto = `${nombre} ${apellido}`.trim();
             const correo = document.getElementById('correoInput') ? document.getElementById('correoInput').value.trim().toLowerCase() : '';
             const telefono = document.getElementById('telefonoInput') ? document.getElementById('telefonoInput').value.trim() : '';
             const selectEvento = document.getElementById('tipoEvento');
@@ -379,7 +402,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             const invitados = document.getElementById('invitadosInput') ? parseInt(document.getElementById('invitadosInput').value) : null;
             const detalles = document.getElementById('detallesInput') ? document.getElementById('detallesInput').value.trim() : '';
 
-            // Bloqueo estricto de fechas pasadas
             if (fecha) {
                 const fechaSeleccionada = new Date(fecha + 'T00:00:00');
                 const hoy = new Date();
@@ -390,7 +412,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
 
-            // Validación estricta de teléfono en el envío
             if (!/^9[0-9]{8}$/.test(telefono)) {
                 return mostrarFeedback('advertencia', 'Teléfono Inválido', 'El número de teléfono debe iniciar con 9 y contener 9 dígitos.');
             }
@@ -402,7 +423,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 tipo_evento: tipoEvento, 
                 fecha_tentativa: fecha, 
                 cantidad_invitados: invitados, 
-                detalles: `Nombre: ${nombre} | Correo: ${correo} | Teléfono: ${telefono} | Msj: ${detalles}`, 
+                detalles: `Nombre: ${nombreCompleto} | Correo: ${correo} | Teléfono: ${telefono} | Msj: ${detalles}`, 
                 estado: 'Pendiente' 
             }]);
 
@@ -411,7 +432,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
             
             const numeroWhatsApp = '51937220742'; 
-            const mensaje = `¡Hola INARA! Soy ${nombre}. Deseo cotizar un evento de tipo: *${tipoEvento}*.%0A%0A*Fecha:* ${fecha || 'Por coordinar'}%0A*Invitados:* ${invitados || 'Por coordinar'}%0A*Detalles:* ${detalles}%0A*Mi teléfono:* ${telefono}%0A*Mi correo:* ${correo}`;
+            const mensaje = `¡Hola INARA! Soy ${nombreCompleto}. Deseo cotizar un evento de tipo: *${tipoEvento}*.%0A%0A*Fecha:* ${fecha || 'Por coordinar'}%0A*Invitados:* ${invitados || 'Por coordinar'}%0A*Detalles:* ${detalles}%0A*Mi teléfono:* ${telefono}%0A*Mi correo:* ${correo}`;
             window.open(`https://api.whatsapp.com/send?phone=${numeroWhatsApp}&text=${mensaje}`, '_blank');
             formContacto.reset();
         });
@@ -427,7 +448,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // ==========================================
-    // 6. CRUD SERVICIOS (DAVID & NAYHA)
+    // 6. CRUD SERVICIOS
     // ==========================================
     const formCrudServicio = document.getElementById('formCrudServicio');
     if (formCrudServicio) {
@@ -593,9 +614,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             const { data: userData } = await supabaseClient.from(tablaOrigen).select('*').eq('id', idUsuario).single();
 
             if (userData) {
+                const nombreVal = userData.nombre || (userData.nombre_completo ? userData.nombre_completo.split(' ')[0] : '');
+                const apellidoVal = userData.apellido || (userData.nombre_completo ? userData.nombre_completo.split(' ').slice(1).join(' ') : '');
+
                 const { error: insertError } = await supabaseClient.from(tablaDestino).insert([{
                     dni: userData.dni, 
-                    nombre_completo: userData.nombre_completo, 
+                    nombre: nombreVal,
+                    apellido: apellidoVal,
+                    nombre_completo: userData.nombre_completo || `${nombreVal} ${apellidoVal}`, 
                     correo: userData.correo, 
                     telefono: userData.telefono
                 }]);
@@ -627,11 +653,20 @@ window.listaClientesGlobal = [];
 window.listaExtrasGlobal = [];
 window.listaProveedoresGlobal = [];
 
+// CARGAR RESERVAS ORDENADAS POR FECHA DE CREACIÓN (CREADO_EN DESC)
 async function cargarReservasAdmin() {
     const tabla = document.getElementById('tablaReservasBody');
     if (!tabla) return;
-    const { data: reservas, error } = await supabaseClient.from('reservas').select('*').order('id', { ascending: false });
-    if (error) return;
+    
+    const { data: reservas, error } = await supabaseClient
+        .from('reservas')
+        .select('*')
+        .order('creado_en', { ascending: false, nullsFirst: false });
+        
+    if (error) {
+        console.error(error);
+        return;
+    }
 
     window.listaReservasGlobal = reservas || []; 
     tabla.innerHTML = '';
@@ -658,8 +693,18 @@ async function cargarReservasAdmin() {
             if (res.estado === 'Se concretó') badgeClase = 'estado-concreto';
             if (res.estado === 'No se concretó') badgeClase = 'estado-noconcreto';
 
+            let fechaCreacionTexto = '';
+            if (res.creado_en) {
+                const d = new Date(res.creado_en);
+                fechaCreacionTexto = `<div class="text-secondary mt-1" style="font-size: 0.72rem;"><i class="fa-regular fa-clock me-1 text-accent"></i>Creado: ${d.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' })} ${d.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' })}</div>`;
+            }
+
             tr.innerHTML = `
-                <td class="p-4 py-3"><div class="fw-bold text-accent">${nombre}</div><small class="text-secondary">${correo}</small></td>
+                <td class="p-4 py-3">
+                    <div class="fw-bold text-accent">${nombre}</div>
+                    <small class="text-secondary">${correo}</small>
+                    ${fechaCreacionTexto}
+                </td>
                 <td class="p-4 py-3"><span class="fw-medium"><i class="fa-solid fa-champagne-glasses text-secondary me-2"></i>${res.tipo_evento}</span></td>
                 <td class="p-4 py-3">
                     <div class="small fw-bold">${res.fecha_tentativa || 'Sin fecha'}</div>
@@ -920,6 +965,9 @@ window.eliminarProveedor = function(id) {
     });
 };
 
+// ==========================================
+// RENDERIZADO DE USUARIOS CON NOMBRE Y APELLIDO
+// ==========================================
 async function cargarUsuariosAdmin() {
     const tablaAdmin = document.getElementById('tablaUsuariosAdminBody');
     const tablaCliente = document.getElementById('tablaUsuariosClienteBody');
@@ -934,19 +982,25 @@ async function cargarUsuariosAdmin() {
     tablaAdmin.innerHTML = '';
     tablaCliente.innerHTML = '';
 
-    if (window.listaAdminsGlobal.length === 0) tablaAdmin.innerHTML = '<tr><td colspan="4" class="text-center p-4">No hay administradores registrados.</td></tr>';
+    if (window.listaAdminsGlobal.length === 0) tablaAdmin.innerHTML = '<tr><td colspan="5" class="text-center p-4">No hay administradores registrados.</td></tr>';
     else window.listaAdminsGlobal.forEach(per => renderUsuarioFila(per, tablaAdmin, 'admin'));
 
-    if (window.listaClientesGlobal.length === 0) tablaCliente.innerHTML = '<tr><td colspan="4" class="text-center p-4">No hay clientes registrados.</td></tr>';
+    if (window.listaClientesGlobal.length === 0) tablaCliente.innerHTML = '<tr><td colspan="5" class="text-center p-4">No hay clientes registrados.</td></tr>';
     else window.listaClientesGlobal.forEach(per => renderUsuarioFila(per, tablaCliente, 'cliente'));
 }
 
 function renderUsuarioFila(per, tablaBody, tipo) {
     const tr = document.createElement('tr');
     tr.className = 'border-bottom';
+
+    // Compatibilidad tanto si usas columnas nombre/apellido como si aún conservas nombre_completo
+    const nombre = per.nombre || (per.nombre_completo ? per.nombre_completo.split(' ')[0] : '-');
+    const apellido = per.apellido || (per.nombre_completo ? per.nombre_completo.split(' ').slice(1).join(' ') : '-');
+
     tr.innerHTML = `
         <td class="p-4 fw-bold text-secondary">${per.dni || 'S/N'}</td>
-        <td class="p-4 fw-bold text-accent"><i class="fa-solid fa-circle-user fs-4 me-2 align-middle"></i> ${per.nombre_completo || 'Usuario'}</td>
+        <td class="p-4 fw-bold text-accent"><i class="fa-solid fa-circle-user fs-4 me-2 align-middle"></i> ${nombre}</td>
+        <td class="p-4 fw-semibold">${apellido}</td>
         <td class="p-4 small">
             <div><i class="fa-solid fa-envelope me-1 text-secondary"></i> ${per.correo}</div>
             <div class="mt-1"><i class="fa-solid fa-phone me-1 text-secondary"></i> ${per.telefono || 'Sin registro'}</div>
@@ -1007,7 +1061,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             const { data: perfilData } = await supabaseClient
                 .from('clientes')
-                .select('id, nombre_completo')
+                .select('*')
                 .ilike('correo', session.user.email.trim().toLowerCase())
                 .maybeSingle();
 
@@ -1039,7 +1093,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     async function cargarResenasPublicas() {
         const { data: resenas, error } = await supabaseClient
             .from('resenas')
-            .select(`id, calificacion, comentario, clientes (nombre_completo)`)
+            .select(`id, calificacion, comentario, clientes (nombre, apellido, nombre_completo)`)
             .eq('estado', 'aprobado')
             .order('id', { ascending: false })
             .limit(3); 
@@ -1054,7 +1108,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (i < res.calificacion) estrellasHTML += '<i class="fa-solid fa-star"></i>';
                 else estrellasHTML += '<i class="fa-regular fa-star text-secondary" style="opacity:0.3"></i>';
             }
-            const nombreCliente = res.clientes ? res.clientes.nombre_completo : 'Familia INARA';
+            
+            let nombreCliente = 'Familia INARA';
+            if (res.clientes) {
+                nombreCliente = `${res.clientes.nombre || ''} ${res.clientes.apellido || ''}`.trim() || res.clientes.nombre_completo || 'Cliente Verificado';
+            }
+
             const col = document.createElement('div');
             col.className = 'col-lg-4';
             col.innerHTML = `
