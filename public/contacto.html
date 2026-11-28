@@ -76,10 +76,11 @@
                 <p class="mx-auto" style="max-width: 600px;">Haz realidad tu gran evento. Agenda una cita con nuestro equipo de asesores de lujo y dales el honor de diseñar tu próxima celebración.</p>
             </div>
 
-            <div class="row g-5 mt-3">
-                <div class="col-lg-5">
+            <div class="row g-5 mt-3 align-items-stretch">
+                <!-- COLUMNA IZQUIERDA: INFORMACIÓN Y MAPA -->
+                <div class="col-lg-5 d-flex flex-column">
                     <h3 class="mb-4">Información de Contacto</h3>
-                    <p class="mb-5">Estamos listos para escucharte. Puedes comunicarte directamente a través de los siguientes canales:</p>
+                    <p class="mb-4">Estamos listos para escucharte. Puedes comunicarte directamente a través de los siguientes canales:</p>
                     
                     <div class="d-flex align-items-center mb-4">
                         <div class="icon-box mb-0 me-3" style="width: 50px; height: 50px; font-size: 1.2rem;"><i class="fab fa-whatsapp"></i></div>
@@ -97,7 +98,7 @@
                         </div>
                     </div>
 
-                    <div class="d-flex align-items-center mb-5">
+                    <div class="d-flex align-items-center mb-4">
                         <div class="icon-box mb-0 me-3" style="width: 50px; height: 50px; font-size: 1.2rem;"><i class="fa-solid fa-location-dot"></i></div>
                         <div>
                             <p class="small text-accent mb-0 fw-bold">UBICACIÓN DE REFERENCIA</p>
@@ -105,19 +106,25 @@
                         </div>
                     </div>
 
-                    <h6 class="text-accent fw-bold mb-3">UBICACIÓN REFERENCIAL</h6>
-                    <div class="card-dynamic border-0">
-                        <img src="./assets/img/mapa.jpg" alt="Mapa de Ubicación" class="img-fluid" style="opacity: 0.8;">
+                    <h6 class="text-accent fw-bold mb-3 mt-auto">UBICACIÓN REFERENCIAL</h6>
+                    <div class="card-dynamic border-0 overflow-hidden rounded-3 shadow-sm">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3535.789114507812!2d-77.03920892540852!3d-12.073738188165061!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8ed9c86aaab%3A0x8c61b0133398a904!2sInara%20Corporation.!5e1!3m2!1ses-419!2sus!4v1795887011167!5m2!1ses-419!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <div class="px-3 py-2 bg-dynamic-alt d-flex justify-content-between align-items-center">
+                            <span class="small text-secondary"><i class="fa-solid fa-map-pin text-accent me-1"></i> Lima Sur, Perú</span>
+                            <a href="https://maps.app.goo.gl/xYX7harHKTFEtBmN9" target="_blank" rel="noopener noreferrer" class="text-accent fw-bold small text-decoration-none">
+                                Abrir en Google Maps <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
+                <!-- COLUMNA DERECHA: FORMULARIO DE COTIZACIÓN -->
                 <div class="col-lg-7">
                     <div class="card-dynamic p-4 p-md-5 h-100">
                         <h3 class="text-accent mb-3">Solicita una Cotización</h3>
                         <p class="mb-4" style="font-size: 0.95rem;">Completa los datos del formulario y nos pondremos en contacto contigo a la brevedad.</p>
                         
                         <form id="formContacto">
-                            <!-- NOMBRES Y APELLIDOS SEPARADOS -->
                             <div class="row mb-4">
                                 <div class="col-md-6 mb-4 mb-md-0">
                                     <label class="form-label small fw-bold">NOMBRE</label>
@@ -291,6 +298,10 @@
 
         // 4. Fecha Tentativa
         const inputFecha = document.getElementById('fechaInput');
+        const hoyLocal = new Date();
+        const fechaMinima = `${hoyLocal.getFullYear()}-${String(hoyLocal.getMonth() + 1).padStart(2, '0')}-${String(hoyLocal.getDate()).padStart(2, '0')}`;
+        inputFecha.min = fechaMinima;
+
         const errorFecha = document.getElementById('errorFechaCotizacion');
         function validarFecha() {
             const valor = inputFecha.value.trim();
